@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ad Astra — Controller Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="discord-widget" class="discord-floating">
+    <iframe src="https://discord.com/widget?id=1349234105300156469&theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+  </div>
+
+  <nav class="navbar small">
+    <div class="brand"><span class="brand-accent">AD</span>ASTRA</div>
+    <ul class="nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="bots.html">Bots</a></li>
+      <li><a href="live.html">Live</a></li>
+      <li><a href="controller.html" class="highlight">Controller Lab</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="controller-lab" data-controller-app>
+    <header class="controller-hero">
+      <h1>🎮 Controller Lab</h1>
+      <p>Visualize triggers, sticks, touchpad data, and every button. Swap controller types, recolor shells and buttons, and drive everything with keyboard or a connected gamepad.</p>
+    </header>
+
+    <section class="controller-grid">
+      <aside class="control-panel">
+        <div class="panel-block">
+          <h2>Controller Settings</h2>
+          <label class="field">
+            <span>Controller Type</span>
+            <select id="controller-type">
+              <option value="xbox">Xbox / PC</option>
+              <option value="playstation">PlayStation</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Controller Color</span>
+            <input type="color" id="controller-color" value="#1b1f2f" />
+          </label>
+          <label class="field">
+            <span>Button Base Color</span>
+            <input type="color" id="button-color" value="#343b56" />
+          </label>
+          <label class="field">
+            <span>Button Active Color</span>
+            <input type="color" id="button-active-color" value="#00ffcc" />
+          </label>
+        </div>
+
+        <div class="panel-block">
+          <h2>Face Button Colors</h2>
+          <div class="color-grid">
+            <label class="field small">
+              <span>North</span>
+              <input type="color" id="face-north" value="#ff4d4d" />
+            </label>
+            <label class="field small">
+              <span>East</span>
+              <input type="color" id="face-east" value="#ffc857" />
+            </label>
+            <label class="field small">
+              <span>South</span>
+              <input type="color" id="face-south" value="#4fd1ff" />
+            </label>
+            <label class="field small">
+              <span>West</span>
+              <input type="color" id="face-west" value="#9b6bff" />
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <h2>Keyboard Map</h2>
+          <ul class="key-map">
+            <li><strong>WASD</strong> → Left stick</li>
+            <li><strong>Arrow keys</strong> → Right stick</li>
+            <li><strong>Q / E</strong> → Triggers (L2/R2)</li>
+            <li><strong>Z / C</strong> → Bumpers (L1/R1)</li>
+            <li><strong>J / K / U / I</strong> → Face buttons (South/East/West/North)</li>
+            <li><strong>T / F / G / H</strong> → D-pad (Up/Left/Down/Right)</li>
+            <li><strong>Enter / Shift</strong> → Start / Select</li>
+          </ul>
+          <p class="hint">Connect a gamepad for live analog input.</p>
+        </div>
+
+        <div class="panel-block">
+          <h2>Live Telemetry</h2>
+          <div class="telemetry">
+            <div><span>Left Stick</span><strong id="left-stick-readout">0.00, 0.00</strong></div>
+            <div><span>Right Stick</span><strong id="right-stick-readout">0.00, 0.00</strong></div>
+            <div><span>Triggers</span><strong id="trigger-readout">0.00 / 0.00</strong></div>
+            <div><span>Touchpad</span><strong id="touchpad-readout">0%, 0%</strong></div>
+            <div><span>Input Source</span><strong id="input-readout">Keyboard</strong></div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="controller-stage">
+        <div class="controller-shell" id="controller-shell">
+          <div class="controller-top">
+            <div class="trigger" data-trigger="left">
+              <span>L2</span>
+              <div class="trigger-bar"><div class="trigger-fill" id="trigger-left"></div></div>
+            </div>
+            <div class="trigger" data-trigger="right">
+              <span>R2</span>
+              <div class="trigger-bar"><div class="trigger-fill" id="trigger-right"></div></div>
+            </div>
+          </div>
+
+          <div class="controller-body">
+            <div class="grip left"></div>
+            <div class="grip right"></div>
+
+            <div class="stick" data-stick="left">
+              <div class="stick-nub" id="left-stick"></div>
+              <span class="stick-label">L</span>
+            </div>
+            <div class="stick" data-stick="right">
+              <div class="stick-nub" id="right-stick"></div>
+              <span class="stick-label">R</span>
+            </div>
+
+            <div class="dpad">
+              <button class="dpad-button" data-button="dpad-up">▲</button>
+              <button class="dpad-button" data-button="dpad-left">◄</button>
+              <button class="dpad-button" data-button="dpad-down">▼</button>
+              <button class="dpad-button" data-button="dpad-right">►</button>
+            </div>
+
+            <div class="face-buttons">
+              <button class="face-button" data-button="face-north" data-face="north">Y</button>
+              <button class="face-button" data-button="face-east" data-face="east">B</button>
+              <button class="face-button" data-button="face-south" data-face="south">A</button>
+              <button class="face-button" data-button="face-west" data-face="west">X</button>
+            </div>
+
+            <div class="center-buttons">
+              <button class="center-button" data-button="select">Select</button>
+              <div class="touchpad" id="touchpad-area">
+                <span>Touchpad</span>
+                <div class="touch-dot" id="touch-dot"></div>
+              </div>
+              <button class="center-button" data-button="start">Start</button>
+            </div>
+
+            <div class="bumpers">
+              <button class="bumper" data-button="bumper-left">L1</button>
+              <button class="bumper" data-button="bumper-right">R1</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>© 2025 Ad Astra Community</div>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
